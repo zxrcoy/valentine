@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi Valentine</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    font-family:'Poppins',sans-serif;
+    height:100vh;
+    overflow:hidden;
+    background: radial-gradient(circle at bottom, #0d1b2a 0%, #000814 80%);
+    color:white;
+}
+
+/* ESTRELLAS */
+.star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+    animation: twinkle 2s infinite alternate;
+}
+@keyframes twinkle{
+    from{opacity:0.3;}
+    to{opacity:1;}
+}
+
+/* ESTRELLAS FUGACES */
+.shooting-star{
+    position:absolute;
+    width:150px;
+    height:2px;
+    background:linear-gradient(90deg,white,transparent);
+    transform:rotate(45deg);
+    animation:shoot 3s linear forwards;
+}
+@keyframes shoot{
+    0%{opacity:1;transform:translate(0,0) rotate(45deg);}
+    100%{opacity:0;transform:translate(600px,600px) rotate(45deg);}
+}
+
+/* TITULO */
+.container{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+}
+
+h1{
+    font-family:'Great Vibes',cursive;
+    font-size:3.8rem;
+    margin-bottom:30px;
+    overflow:hidden;
+    white-space:nowrap;
+    border-right:3px solid white;
+    width:0;
+    animation: typing 3s steps(30,end) forwards, blink .7s infinite;
+}
+@keyframes typing{to{width:100%;}}
+@keyframes blink{50%{border-color:transparent;}}
+
+button{
+    padding:15px 35px;
+    font-size:1.2rem;
+    border:none;
+    border-radius:40px;
+    margin:10px;
+    cursor:pointer;
+    transition:.3s;
+}
+.si{background:white;color:#ff4e9b;}
+.si:hover{transform:scale(1.1);}
+.no{background:#ff4e9b;color:white;position:relative;}
+
+#mensajeNo{margin-top:15px;font-style:italic;}
+
+/* CARTA */
+.carta{
+    display:none;
+    position:absolute;
+    width:100%;
+    height:100%;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+}
+
+.carta-box{
+    background:white;
+    color:#111;
+    padding:60px;
+    border-radius:25px;
+    max-width:700px;
+    text-align:left;
+    box-shadow:0 0 40px rgba(255,255,255,0.3);
+    animation:zoomIn 2s ease forwards;
+}
+@keyframes zoomIn{
+    from{opacity:0;transform:scale(.7);}
+    to{opacity:1;transform:scale(1);}
+}
+
+.carta-box h2{
+    font-family:'Great Vibes',cursive;
+    font-size:3rem;
+    color:#ff4e9b;
+    text-align:center;
+    margin-bottom:20px;
+}
+
+#textoCarta{
+    font-size:1.2rem;
+    line-height:1.8;
+    white-space:pre-line;
+}
+
+canvas{
+    position:absolute;
+    top:0;
+    left:0;
+    z-index:-1;
+}
+</style>
+</head>
+<body>
+
+<audio id="musica" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_7c4bb5c0c2.mp3?filename=romantic-love-11710.mp3" type="audio/mpeg">
+</audio>
+
+<div id="pregunta" class="container">
+    <h1>¿Quieres  ser  mi  Valentine?</h1>
+    <button class="si" onclick="decirSi()">Sí</button>
+    <button class="no" id="btnNo" onclick="decirNo()">No</button>
+    <div id="mensajeNo"></div>
+</div>
+
+<div class="carta" id="carta">
+    <canvas id="canvas"></canvas>
+    <div class="carta-box">
+        <h2>Para el amor de mi vida 💌</h2>
+        <p id="textoCarta"></p>
+    </div>
+</div>
+
+<script>
+
+/* ESTRELLAS */
+for(let i=0;i<200;i++){
+    let star=document.createElement("div");
+    star.className="star";
+    star.style.top=Math.random()*100+"%";
+    star.style.left=Math.random()*100+"%";
+    star.style.animationDuration=(Math.random()*3+1)+"s";
+    document.body.appendChild(star);
+}
+
+/* ESTRELLAS FUGACES */
+setInterval(()=>{
+    let s=document.createElement("div");
+    s.className="shooting-star";
+    s.style.top=Math.random()*40+"%";
+    s.style.left=Math.random()*40+"%";
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),3000);
+},5000);
+
+const mensajesNo=["¿Segura?","Piénsalo otra vez","No sea rata","No seas asi conmigo"];
+
+function decirNo(){
+    let mensaje=document.getElementById("mensajeNo");
+    mensaje.innerText=mensajesNo[Math.floor(Math.random()*mensajesNo.length)];
+    let btn=document.getElementById("btnNo");
+    btn.style.position="absolute";
+    btn.style.top=Math.random()*80+"%";
+    btn.style.left=Math.random()*80+"%";
+}
+
+function decirSi(){
+    document.getElementById("pregunta").style.display="none";
+    document.getElementById("carta").style.display="flex";
+    document.getElementById("musica").play();
+    iniciarAnimacion();
+    escribirCarta();
+}
+
+/* MAQUINA DE ESCRIBIR */
+const texto=`Gracias por decir que sí 💖
+
+Eres mi lugar seguro, mi sonrisa favorita,
+mi pensamiento constante y mi felicidad diaria.
+
+Prometo seguir eligiéndote cada día,
+seguir cuidándote,
+seguir haciéndote reír,
+y amarte incluso más mañana de lo que te amo hoy.
+
+Te amo infinitamente mi niña`;
+
+function escribirCarta(){
+    let i=0;
+    const cont=document.getElementById("textoCarta");
+    function escribir(){
+        if(i<texto.length){
+            cont.innerHTML+=texto.charAt(i);
+            i++;
+            setTimeout(escribir,40);
+        }
+    }
+    escribir();
+}
+
+/* EXPLOSION → CORAZON → ESTELA → PETALOS */
+function iniciarAnimacion(){
+    const canvas=document.getElementById("canvas");
+    const ctx=canvas.getContext("2d");
+    canvas.width=window.innerWidth;
+    canvas.height=window.innerHeight;
+
+    let phase="explosion";
+    let particles=[];
+    let heart=[];
+    let petals=[];
+    const cx=canvas.width/2;
+    const cy=canvas.height/2-100;
+
+    for(let i=0;i<300;i++){
+        particles.push({
+            x:cx,y:cy,
+            angle:Math.random()*2*Math.PI,
+            speed:Math.random()*6+2
+        });
+    }
+
+    for(let t=0;t<Math.PI*2;t+=0.05){
+        let x=16*Math.pow(Math.sin(t),3);
+        let y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);
+        heart.push({x:cx+x*15,y:cy-y*15});
+    }
+
+    setTimeout(()=>phase="heart",2000);
+    setTimeout(()=>phase="petals",6000);
+
+    function animate(){
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+
+        if(phase==="explosion"){
+            particles.forEach(p=>{
+                p.x+=Math.cos(p.angle)*p.speed;
+                p.y+=Math.sin(p.angle)*p.speed;
+                p.speed*=0.96;
+                ctx.beginPath();
+                ctx.arc(p.x,p.y,2,0,2*Math.PI);
+                ctx.fillStyle="hsl("+Math.random()*360+",100%,60%)";
+                ctx.fill();
+            });
+        }
+
+        if(phase==="heart"||phase==="petals"){
+            let scale=1+Math.sin(Date.now()/300)*0.05;
+
+            heart.forEach(p=>{
+                let dx=(p.x-cx)*scale;
+                let dy=(p.y-cy)*scale;
+
+                ctx.beginPath();
+                ctx.arc(cx+dx,cy+dy,3,0,2*Math.PI);
+                ctx.fillStyle="rgba(255,0,100,0.9)";
+                ctx.shadowBlur=25;
+                ctx.shadowColor="rgba(255,0,120,0.9)";
+                ctx.fill();
+            });
+        }
+
+        if(phase==="petals"){
+            if(Math.random()<0.3){
+                petals.push({
+                    x:Math.random()*canvas.width,
+                    y:-20,
+                    size:Math.random()*8+6,
+                    speed:Math.random()*2+1
+                });
+            }
+
+            petals.forEach((p,i)=>{
+                p.y+=p.speed;
+                p.x+=Math.sin(p.y/50);
+                ctx.beginPath();
+                ctx.fillStyle="pink";
+                ctx.ellipse(p.x,p.y,p.size,p.size/2,Math.PI/4,0,2*Math.PI);
+                ctx.fill();
+                if(p.y>canvas.height) petals.splice(i,1);
+            });
+        }
+
+        requestAnimationFrame(animate);
+    }
+
+    animate();
+}
+</script>
+
+</body>
+</html>
